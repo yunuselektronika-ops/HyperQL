@@ -1,0 +1,8 @@
+[package]
+name = "hyperql-memory"
+version = "0.2.0"
+edition = "2021"
+description = "HyperQL Memory Management — Buffer Pool, Page Management, Memory Pool"
+
+[dependencies]
+hyperql-core = { workspace = true }

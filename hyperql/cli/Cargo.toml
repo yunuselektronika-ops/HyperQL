@@ -1,0 +1,8 @@
+[package]
+name = "hyperql-cli"
+version = "0.2.0"
+edition = "2021"
+description = "HyperQL CLI — интерактивная консоль HyperQL Database"
+
+[dependencies]
+hyperql-core = { path = "../core" }

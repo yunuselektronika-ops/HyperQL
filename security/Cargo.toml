@@ -1,0 +1,8 @@
+[package]
+name = "hyperql-security"
+version = "0.2.0"
+edition = "2021"
+description = "HyperQL Security Engine — RBAC, Column/Row-Level Security, Audit"
+
+[dependencies]
+hyperql-core = { workspace = true }

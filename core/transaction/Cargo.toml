@@ -1,0 +1,8 @@
+[package]
+name = "hyperql-transaction"
+version = "0.2.0"
+edition = "2021"
+description = "HyperQL Transaction Management — MVCC, Snapshot Isolation"
+
+[dependencies]
+hyperql-core = { workspace = true }

@@ -1,0 +1,9 @@
+[package]
+name = "hyperql-core"
+version = "0.2.0"
+edition = "2021"
+description = "HyperQL Core — AST, Planner, Optimizer, Native Types"
+
+[dependencies]
+logos = "0.15"
+thiserror = "2"

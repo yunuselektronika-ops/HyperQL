@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "hyperql/core",
+    "hyperql/cli",
+    "hyperql/parser",
+    "core/memory",
+    "core/storage",
+    "core/transaction",
+    "cluster",
+    "security",
+]
+
+[workspace.dependencies]
+hyperql-core = { path = "hyperql/core" }

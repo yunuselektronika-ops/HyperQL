@@ -1,0 +1,187 @@
+# HyperQL Memory File
+# Дата создания: 2026-06-29
+# Это файл памяти для продолжения разработки HyperQL
+
+=========================================================================
+# ВИДЕНИЕ ПРОЕКТА
+=========================================================================
+
+HyperQL — это СУБД нового поколения на базе PostgreSQL fork.
+Главная идея: пользователь описывает задачу простым языком,
+а база сама выбирает лучший способ выполнения.
+
+=========================================================================
+# ТЕКУЩАЯ СТРУКТУРА ПРОЕКТА
+=========================================================================
+
+HyperQL/
+├── Cargo.toml             # Корневой Rust workspace (8 крейтов)
+├── core/                  # HyperQL Core Library (Rust workspace крейты)
+│   ├── memory/            # ✅ hyperql-memory (BufferPool, MemoryManager)
+│   ├── storage/           # ✅ hyperql-storage (StorageEngine, StorageBuilder)
+│   └── transaction/       # ✅ hyperql-transaction (MVCC, TransactionManager)
+├── hyperql/
+│   ├── core/              # ** Основной код ** (Rust crate hyperql-core)
+│   │   ├── src/
+│   │   │   ├── token.rs        # Лексер (Logos)
+│   │   │   ├── ast.rs          # AST узлы
+│   │   │   ├── error.rs        # Типы ошибок
+│   │   │   ├── lexer.rs        # HyperQL Lexer
+│   │   │   ├── parser.rs       # Recursive Descent Parser
+│   │   │   ├── validator.rs    # Семантическая валидация
+│   │   │   ├── converter.rs    # HyperQL -> PostgreSQL SQL
+│   │   │   ├── query_plan.rs   # Query Plan структура
+│   │   │   ├── planner.rs      # AST -> Query Plan
+│   │   │   ├── optimizer.rs    # Optimizer + рекомендации
+│   │   │   ├── types.rs        # Native типы (email, geo, vector...)
+│   │   │   ├── executor/       # Execution Engine (SCAN→FILTER→SORT→JOIN→LIMIT→PROJECT)
+│   │   │   ├── storage/        # StorageEngine trait + InMemory + HyperStore + Catalog
+│   │   │   ├── transaction/    # MVCC + Snapshot isolation
+│   │   │   ├── security/       # RBAC, Column/Row-Level Security, Audit
+│   │   │   ├── vector/         # VectorEngine (cosine, HNSW, AI поиск)
+│   │   │   └── ffi/            # PostgreSQL/libpq FFI bindings stubs
+│   │   └── Cargo.toml
+│   ├── cli/               # ** HyperQL CLI ** (Rust crate)
+│   │   ├── src/main.rs    # Интерактивная консоль
+│   │   └── Cargo.toml
+│   └── parser/            # Старая версия v0.1
+├── cluster/               # ✅ hyperql-cluster (Sharding, Replication, Membership, ClusterManager, Raft, Gossip)
+│   ├── src/
+│   │   ├── sharding.rs        # ShardMap, ConsistentHash, Router, Rebalancer
+│   │   ├── replication.rs     # WalEntry, ReplicationEngine, Catchup, Failover
+│   │   ├── membership.rs      # Per-shard epoch/term, GossipProtocol, Split-brain guard
+│   │   └── lib.rs             # ClusterManager v2 (per-shard leadership, integration)
+├── security/              # ✅ hyperql-security (SecurityManager, apply_statement)
+├── optimizer/             # AI Optimizer (пусто)
+├── tools/
+│   └── cli.py             # ✅ Python CLI v0.2 (REPL, HyperQLClient)
+├── docs/
+│   ├── HyperQL_Syntax.md
+│   ├── HyperQL_Types.md
+│   ├── HyperQL_Functions.md
+│   ├── HyperQL_v0.3_Architecture.md
+│   └── postgres/integration_plan.md
+├── memoryhyper            # Файл памяти проекта
+└── README.md
+
+=========================================================================
+# КЛЮЧЕВЫЕ РЕШЕНИЯ
+=========================================================================
+
+1. Язык: HyperQL (человекочитаемый, вместо SQL)
+2. База: PostgreSQL fork (сохранить ACID, WAL, драйверы)
+3. Новые компоненты: Rust
+4. Инструменты: Python
+5. Оптимизация: LLVM/компиляторные технологии
+6. AI-слой для оптимизации запросов и анализа данных
+
+=========================================================================
+# ЯЗЫК HYPERQL
+=========================================================================
+
+-- Создание структуры
+CREATE users { name: text, age: number, email: email }
+
+-- Добавление данных
+ADD users { name: "Alex", age: 25 }
+
+-- Поиск
+FIND users WHERE age > 20 SORT age DESC SHOW name, email
+
+-- Оптимизация
+OPTIMIZE DATABASE AUTO
+
+-- AI анализ
+ANALYZE sales EXPLAIN revenue decline
+
+-- Кластер
+CREATE CLUSTER NODE europe NODE asia
+
+-- Безопасность
+ALLOW employee READ customers
+DENY private_data
+
+=========================================================================
+# ЭТАПЫ РАЗРАБОТКИ
+=========================================================================
+
+[x] Этап 0: Настройка проекта и структуры
+[x] Этап 1: Fork PostgreSQL, изучение кода
+[x] Этап 2: HyperQL Parser на Rust (лексер + парсер + AST)
+[x] Этап 3: HyperQL -> SQL конвертер
+[x] Этап 4: CLI клиент
+[x] Этап 5: Базовые команды CREATE/FIND/ADD/UPDATE/DELETE
+[x] ✅ HyperQL AST v2 + Query Planner (AST → QueryPlan)
+[x] ✅ HyperQL Query Optimizer v1 (рекомендации, explain, анализ)
+[x] ✅ HyperQL CLI v0.2 (интерактивная консоль, .команды)
+[x] ✅ HyperQL Native Types (email, phone, money, geo, vector, ...)
+[x] ✅ HyperQL Language Specification v0.1 (документация языка)
+[x] ✅ PostgreSQL Fork Integration Plan
+[x] ✅ HyperQL v0.3 — Native Execution Layer
+[x] ✅ Execution Engine (SCAN → FILTER → SORT → JOIN → LIMIT → PROJECT)
+[x] ✅ Storage Interface (StorageEngine trait + InMemory + Postgres)
+[x] ✅ FFI Bridge (Rust ↔ PostgreSQL C/libpq interface stubs)
+[x] ✅ Security Engine (RBAC, Column-Level, Row-Level, Audit)
+[x] ✅ Vector + AI Engine (cosine sim, HNSW, semantic search)
+[x] ✅ HyperQL v0.3 Architecture Design Document
+[x] ✅ hyperql-memory крейт (BufferPool + MemoryManager facade)
+[x] ✅ hyperql-storage крейт (StorageEngine реэкспорт + StorageBuilder)
+[x] ✅ hyperql-transaction крейт (MVCC + TransactionManager facade)
+[x] ✅ hyperql-cluster крейт (Raft скелет, Node, ClusterManager)
+[x] ✅ hyperql-security крейт (SecurityManager + apply_statement)
+[x] ✅ Python CLI v0.2 (HyperQLClient, REPL, .commands)
+[x] ✅ Cargo.toml корневой workspace (8 крейтов, workspace.dependencies)
+[x] ✅ Все 294 теста проходят
+[x] ✅ HyperQLType::from_type_name (парсинг типов из строк)
+[x] ✅ ColumnDef + DdlField: native_type: Option<HyperQLType>
+[x] ✅ Catalog::create_table — валидация типов
+[x] ✅ Planner — native_type проставляется из AST FieldType
+[x] ✅ storage/mod.rs — default-значения через native_type
+[x] ✅ Catalog dump — использует to_pg_type()
+[x] 🚀 Sharding Engine v0.1 (ShardMap, ConsistentHash, Router, Rebalancer)
+[x] 🚀 Replication Engine v0.1 (WalEntry, ReplicationEngine, Catchup, Failover)
+[x] 🚀 Membership v0.1 (Per-shard epoch/term, Gossip, Split-brain guard)
+[x] 🚀 ClusterManager v0.2 (Per-shard leadership, Router integration)
+[ ] v0.4: libpq bindings + Filter Evaluation + Aggregates
+[ ] v0.5: Distributed Cluster (реальный Raft) + AI Planner
+[ ] v1.0: HyperData Storage Engine + Release
+
+=========================================================================
+# ТЕХНИЧЕСКИЙ СТЕК
+=========================================================================
+
+- PostgreSQL C core (fork)
+- Rust (parser, compiler, executor)
+- Python (tools, скрипты)
+- LLVM (оптимизация запросов)
+
+=========================================================================
+# АРХИТЕКТУРА HYPERQL 1.0
+=========================================================================
+
+Applications -> HyperQL API Layer -> HyperQL Query Engine
+                                         |
+                    HyperQL Parser  <--->  AI Optimizer
+                                         |
+                                   PostgreSQL Core
+                                         |
+                     Storage Engine ---  Security Engine
+                                         |
+                                  Distributed Cluster Layer
+
+=========================================================================
+# ПЛАН НА СЛЕДУЮЩУЮ СЕССИЮ
+=========================================================================
+
+1. Разобрать move в Rust и реализовать трансфер токенов
+2. storage/catalog.rs — интеграция с системой типов HyperQL
+3. executor/storage — правильный update/delete/filter
+4. libpq bindings — реальное подключение к PostgreSQL
+5. Distributed Cluster — перевести скелет в рабочий Raft
+6. AI Optimizer — начать реализацию в optimizer/
+7. Написать миграцию схем в hyperql-core
+8. CLI: поддержка батч-файлов и экспорт в SQL
+9. Replication: реальная сетевая передача WAL через ClusterTransport
+10. Sharding: Shard Map consensus-слой (выделенный metadata Raft)
+11. Rebalancing: интеграция CatchupCoordinator + Rebalancer + ShardMap
+12. libpq bindings: реальное подключение к PostgreSQL fork

@@ -1,0 +1,5 @@
+target/
+.hyperql_wal/
+*.hyper
+*.db
+.env

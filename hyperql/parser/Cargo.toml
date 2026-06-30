@@ -1,0 +1,9 @@
+[package]
+name = "hyperql"
+version = "0.1.0"
+edition = "2021"
+description = "HyperQL — новый язык запросов для баз данных нового поколения"
+
+[dependencies]
+logos = "0.15"
+thiserror = "2"

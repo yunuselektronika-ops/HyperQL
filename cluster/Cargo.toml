@@ -1,0 +1,8 @@
+[package]
+name = "hyperql-cluster"
+version = "0.1.0"
+edition = "2021"
+description = "HyperQL Distributed Cluster — Raft consensus, node management, replication"
+
+[dependencies]
+hyperql-core = { workspace = true }
